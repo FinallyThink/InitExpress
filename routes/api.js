@@ -3,10 +3,11 @@ var router = express.Router();
 var  {DB} = require("../moudle")
 
 /* post users listing. */
-router.post('/',function(req,res){
+router.post('/article',function(req,res){
     const db = new DB();
     const sql = "SELECT * FROM article";
      db.query(sql,(msg)=>{
+       console.log(msg);
        res.json(msg);
      });
 })

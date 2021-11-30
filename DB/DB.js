@@ -15,11 +15,11 @@ class DB{
         var result;
          //对sql的信息进行检验
          sql = this.sqlString(sql);
-         connect.query(sql,(err,results,fields)=>{
+         connect.query(sql,(err,results)=>{
              if(err){
                 result =  {status:0,errMsg:err};
              }else{
-                result = {status:1,data:results,fields:fields}
+                result = {status:1,data:results}
              }
              callback(result);
          })

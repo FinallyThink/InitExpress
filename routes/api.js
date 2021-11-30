@@ -1,11 +1,14 @@
 var express = require('express');
 var router = express.Router();
+var  {DB} = require("../moudle")
 
 /* post users listing. */
-router.post('/', function(req,res,next){
-    res.json({
-      abc:123
-    })
+router.post('/',function(req,res){
+    const db = new DB();
+    const sql = "SELECT * FROM article";
+     db.query(sql,(msg)=>{
+       res.json(msg);
+     });
 })
 
 module.exports = router;

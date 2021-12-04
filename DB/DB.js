@@ -18,6 +18,7 @@ class DB{
          connect.query(sql,(err,results)=>{
              if(err){
                 result =  {status:0,errMsg:err};
+
              }else{
                 result = {status:1,data:results}
              }

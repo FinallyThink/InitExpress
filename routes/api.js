@@ -7,7 +7,6 @@ router.post('/article',function(req,res){
     const db = new DB();
     const sql = "SELECT * FROM article";
      db.query(sql,(msg)=>{
-       console.log(msg);
        res.json(msg);
      });
 })

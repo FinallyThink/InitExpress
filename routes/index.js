@@ -5,7 +5,11 @@ var FS = require('../plugin/fs');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
+  if(!req.originalUrl.indexOf("http")){
+    res.sendStatus(404);
+  }else{
   res.render('index.html');
+  }
 });
 
 router.post('/post/selfIntroduction',function(req,res){

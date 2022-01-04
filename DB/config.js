@@ -8,23 +8,31 @@ function connect(){
         connection.destroy();
         connection = null;
     }
-    console.log("连接中");
-    return  mysql.createConnection({
-        host: 'localhost',
 
+    clearInterval(timer);
+    timer = setInterval(() => {
+        connection.ping((err)=>{
+            if(err){
+            console.log('ping error: ' + JSON.stringify(err));
+            }else{
+            console.log('ping successful');
+            }
+        })  
+    }, 3600000);
+    return  mysql.createConnection({
+        host: '118.25.109.192',
+        user: 'molish',
+        password: 'waMoLiSha1@#',
+        database: 'MyStation',
+        port: 5279
     });
 }
 
-clearInterval(timer);
-timer = setTimeout(() => {
-    connection.ping((err)=>{
-        console.log('ping error: ' + JSON.stringify(err));
-    })  
-}, 3000);
+
 
 // 如果数据连接出错，则重新连接
 function handleError(err) {
-    console.log("handleError",err.stack || err);
+    console.log("handleError",err.stack || err," reConnecting");
     connect();
 }
 

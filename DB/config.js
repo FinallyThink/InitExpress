@@ -21,8 +21,8 @@ function connect(){
     }, 3600000);
     return  mysql.createConnection({
         host: '118.25.109.192',
-        user: 'molish',
-        password: 'waMoLiSha1@#',
+        user: 'molisha',
+        password: 'paliqiu',
         database: 'MyStation',
         port: 5279
     });

@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var path = require('path');
 var FS = require('../plugin/fs');
-
+const {getArticleList} = require('../DB/DB.js')
 /* GET home page. */
 router.get('/', function(req, res, next) {
   if(!req.originalUrl.indexOf("http")){
@@ -10,6 +10,15 @@ router.get('/', function(req, res, next) {
   }else{
   res.render('index.html');
   }
+});
+router.post('/post/getArticleList', function(req, res, next) {
+      getArticleList((err,results)=>{
+      if(err){
+        res.json({status:0,errMsg:err});
+      }else{
+        res.json(results);
+      }});
+
 });
 
 router.post('/post/selfIntroduction',function(req,res){

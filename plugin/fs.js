@@ -11,15 +11,11 @@ class Fs {
         let data = '';
         const stream = fs.createReadStream(this.path,{encoding:this.encoding});
         stream.on('data',function(chunk){
-            data += chunk
+            data += chunk;
         });
         //读取完成后返回数据
         stream.on('end',()=>{
-            const result ={
-                status:1,
-                data:data,
-            }
-            callback(result)
+            callback(data)
         });
         stream.on('error',function(err){
             const result ={

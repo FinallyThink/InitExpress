@@ -1,4 +1,5 @@
 var mysql = require('mysql2');
+const hostSet = require("./hostSet");
 
 var connection = connect();
 var timer;
@@ -19,13 +20,7 @@ function connect(){
             }
         })  
     }, 3600000);
-    return  mysql.createConnection({
-        host: '118.25.109.192',
-        user: 'molisha',
-        password: 'paliqiu',
-        database: 'MyStation',
-        port: 5279
-    });
+    return  mysql.createConnection(hostSet);
 }
 
 

@@ -29,7 +29,7 @@ app.use('/article',article);
 app.use(function(req, res, next) {
   next(createError(404));
 });
-process.env.PORT = 3000;
+process.env.PORT = 80;
 // error handler
 app.use(function(err, req, res, next) {
   // set locals, only providing error in development

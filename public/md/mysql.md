@@ -29,7 +29,7 @@ Ubuntu
 (1)编辑配置文件。sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 (2)在[mysqld]下添加一行character_set_server=utf8。如下图
 
-![Image text](./1.png)
+![Image text](./img/md_img/mysql_md/1.png)
 
 ## 重置root密码
 

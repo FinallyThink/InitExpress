@@ -8,6 +8,7 @@ var ejs = require('ejs');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var article = require('./routes/article');
+var api = require('./routes/publicApi');
 var app = express();
 
 // view engine setup
@@ -24,6 +25,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/article',article);
+app.use('/publicApi',api);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

@@ -17,5 +17,12 @@ router.post('/:name',function(req,res){
   fs.read((data)=>{
      res.json(data);});
 })
+router.get('/',function(req,res){
+  if(req._parsedUrl.query.match(/.md$/)){
+    res.render(res.render('index.html'));
+  }else{
+        
+  }
+});
 
 module.exports = router;

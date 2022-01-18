@@ -4,14 +4,14 @@ var path = require('path');
 var FS = require('../plugin/fs');
 const {getArticleList} = require('../DB/DB.js')
 /* GET home page. */
-router.get('/', function(req, res, next) {
+router.get('/', function(req, res) {
   if(!req.originalUrl.indexOf("http")){
     res.sendStatus(404);
   }else{
   res.render('index.html');
   }
 });
-router.post('/post/getArticleList', function(req, res, next) {
+router.post('/post/getArticleList', function(req, res) {
       getArticleList((err,results)=>{
       if(err){
         res.json({status:0,errMsg:err});
@@ -28,6 +28,7 @@ router.post('/post/selfIntroduction',function(req,res){
     res.json(data);
   })
 });
+
 
 
 module.exports = router;

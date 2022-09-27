@@ -1,0 +1,1 @@
+import{_ as e,a as t,c as o}from"./index-2b2f3929.js";const c={};function r(s,n,a,_,p,f){return t(),o("div",null,"\u8FD9\u662F\u5176\u4ED6\u9875\u9762")}const d=e(c,[["render",r]]);export{d as default};

@@ -21,7 +21,7 @@ router.post('/post/getArticleList', function(req, res) {
 
 });
 
-router.post('/post/selfIntroduction',function(req,res){
+router.get('/get/selfIntroduction',function(req,res){
   const filePath =  path.resolve("./public/txt/self-introduction.txt");
   const file = new FS(filePath);
   file.read((data)=>{

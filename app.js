@@ -4,8 +4,6 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var ejs = require('ejs');
-var FS = require('fs');
-var https = require('https');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -33,7 +31,7 @@ app.use('/publicApi',api);
 app.use(function(req, res, next) {
   next(createError(404));
 });
-process.env.PORT = 3000;
+process.env.PORT = 80;
 // error handler
 app.use(function(err, req, res, next) {
   // set locals, only providing error in development
@@ -52,13 +50,4 @@ app.all("*",function(req,res,next){
       next();
 })
 
-const https_option = {
-  key: FS.readFileSync('./2_eastgm.com.key'),
-  cert:  FS.readFileSync('./1_eastgm.com_bundle.crt'),
-}
-const SSL_PORT = 443;
-const httpsServer = https.createServer(https_option, app);
-httpsServer.listen(SSL_PORT, () => {
-  console.log(`HTTPS Server is running on: https://localhost:${SSL_PORT}`);
-});
 module.exports = app;

@@ -4,7 +4,7 @@ var path = require('path'); // 引入 path 模块，用于处理文件和目录�
 var cookieParser = require('cookie-parser'); // 引入 cookie-parser 中间件，用于解析请求中的 Cookie
 var logger = require('morgan'); // 引入 morgan 中间件，用于记录 HTTP 请求日志
 var ejs = require('ejs'); // 引入 ejs 模板引擎
-
+const os = require('os'); // 引入 os 模块
 var indexRouter = require('./routes/index'); // 引入自定义的路由模块
 var app = express(); // 创建一个 Express 应用实例
 
@@ -29,9 +29,28 @@ app.use(function(req, res, next) {
 });
 
 // 设置应用程序端口并监听
-const PORT = process.env.PORT || 8080; // 设置端口，优先使用环境变量中的 PORT
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`); // 启动服务器并打印监听的端口
+const PORT = process.env.PORT || 80;
+
+// 获取本机的局域网 IP 地址
+function getLocalIP() {
+  const networkInterfaces = os.networkInterfaces();
+  for (const interfaceName in networkInterfaces) {
+    for (const iface of networkInterfaces[interfaceName]) {
+      // 过滤掉非局域网地址
+      if (iface.family === 'IPv4' && !iface.internal) {
+        return iface.address; // 返回第一个找到的非内部 IPv4 地址
+      }
+    }
+  }
+  return '127.0.0.1'; // 如果没有找到局域网 IP，返回 localhost
+}
+
+// 获取本机的局域网 IP
+const localIP = getLocalIP();
+
+// 启动服务器并打印监听的端口和局域网 IP
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server is running on http://${localIP}:${PORT}`);
 });
 
 // 错误处理程序

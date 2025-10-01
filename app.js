@@ -23,34 +23,11 @@ app.use(express.static(path.join(__dirname, 'public'))); // 设置静态文件�
 // 路由配置
 app.use('/', indexRouter); // 使用 indexRouter 处理根路径 ('/') 的请求
 
+
+
 // 捕获 404 并转发到错误处理程序
 app.use(function(req, res, next) {
   next(createError(404)); // 创建一个 404 错误并传递到后续的错误处理中间件
-});
-
-// 设置应用程序端口并监听
-const PORT = process.env.PORT || 80;
-
-// 获取本机的局域网 IP 地址
-function getLocalIP() {
-  const networkInterfaces = os.networkInterfaces();
-  for (const interfaceName in networkInterfaces) {
-    for (const iface of networkInterfaces[interfaceName]) {
-      // 过滤掉非局域网地址
-      if (iface.family === 'IPv4' && !iface.internal) {
-        return iface.address; // 返回第一个找到的非内部 IPv4 地址
-      }
-    }
-  }
-  return '127.0.0.1'; // 如果没有找到局域网 IP，返回 localhost
-}
-
-// 获取本机的局域网 IP
-const localIP = getLocalIP();
-
-// 启动服务器并打印监听的端口和局域网 IP
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server is running on http://${localIP}:${PORT}`);
 });
 
 // 错误处理程序
@@ -63,7 +40,11 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+const PORT = process.env.PORT || 3000;
 
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
 // 处理所有 HTTP 请求的方法，主要是针对 OPTIONS 请求
 app.all('*', function(req, res, next) {
   if (req.method.toLowerCase() === 'options') {

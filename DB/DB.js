@@ -3,17 +3,9 @@ const  connect  = require("./config.js");
 
 module.exports = {
     getArticleList(callback){
-        const sql = "SELECT * FROM article WHERE isuse = 1 LIMIT 8";
+        const sql = "SELECT * FROM test LIMIT 8";
         connect.query(sql,callback);      
     },
-    getIndexRecommend(callback){
-        const sql = "SELECT * FROM article WHERE isuse = 1 LIMIT 5";
-        connect.query(sql,callback);      
-    },
-    getArticleRecommend(callback){
-        const sql = "SELECT * FROM article WHERE isuse = 1 LIMIT 5";
-        connect.query(sql,callback);      
-    }
 };
 
 
